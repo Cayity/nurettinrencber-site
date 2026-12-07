@@ -303,4 +303,10 @@
 			io.observe( s );
 		} );
 	}
+	/* PWA: service worker (yalnızca yayındaki sitede). */
+	if ( 'serviceWorker' in navigator && location.protocol === 'https:' ) {
+		window.addEventListener( 'load', function () {
+			navigator.serviceWorker.register( '/sw.js' ).catch( function () {} );
+		} );
+	}
 } )();
