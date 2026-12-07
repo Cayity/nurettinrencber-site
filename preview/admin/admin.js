@@ -469,10 +469,48 @@
 
 	/* ---------- çizim ---------- */
 
+	/* ---------- mobil alt menü ---------- */
+
+	var ICONS = {
+		events: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+		releases: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/>',
+		hero: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+		texts: '<path d="M5 6h14M5 12h14M5 18h9"/>',
+		about: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>',
+		gallery: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+		videos: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+		links: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+		contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+		seo: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/>',
+		more: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>'
+	};
+	var PRIMARY = [ 'events', 'releases', 'gallery', 'videos' ];
+	function icon( k ) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[ k ] + '</svg>'; }
+
+	function buildMobileNav() {
+		var tabs = [].map.call( document.querySelectorAll( '#tabs button' ), function ( b ) {
+			return { key: b.getAttribute( 'data-tab' ), label: b.textContent.trim() };
+		} );
+		$( '#bottomnav' ).innerHTML = PRIMARY.map( function ( k ) {
+			var t = tabs.filter( function ( x ) { return x.key === k; } )[ 0 ];
+			return '<button type="button" data-tab="' + k + '">' + icon( k ) + '<span>' + esc( t ? t.label : k ) + '</span></button>';
+		} ).join( '' ) + '<button type="button" data-more>' + icon( 'more' ) + '<span>Diğer</span></button>';
+		$( '#sheet-grid' ).innerHTML = tabs.map( function ( t ) {
+			return '<button type="button" data-tab="' + t.key + '">' + icon( t.key ) + '<span>' + esc( t.label ) + '</span></button>';
+		} ).join( '' );
+	}
+
+	function setSheet( open ) {
+		$( '#sheet' ).hidden = ! open;
+		document.body.style.overflow = open ? 'hidden' : '';
+	}
+
 	function render() {
-		document.querySelectorAll( '#tabs button' ).forEach( function ( b ) {
+		document.querySelectorAll( '#tabs button, #bottomnav button[data-tab], #sheet-grid button' ).forEach( function ( b ) {
 			b.classList.toggle( 'is-active', b.getAttribute( 'data-tab' ) === state.tab );
 		} );
+		var more = document.querySelector( '#bottomnav [data-more]' );
+		if ( more ) more.classList.toggle( 'is-active', PRIMARY.indexOf( state.tab ) < 0 );
 		var panel = $( '#panel' );
 		views[ state.tab ]( panel );
 	}
@@ -533,13 +571,33 @@
 		if ( state.dirty && ! confirm( 'Kaydedilmemiş değişiklikler kaybolacak. Çıkılsın mı?' ) ) return;
 		api( '/api/admin/logout', { method: 'POST' } ).then( function () { location.reload(); } );
 	} );
-	$( '#tabs' ).addEventListener( 'click', function ( e ) {
+	function goTab( e ) {
 		var b = e.target.closest( 'button[data-tab]' );
 		if ( ! b ) return;
 		state.tab = b.getAttribute( 'data-tab' );
+		setSheet( false );
 		render();
 		window.scrollTo( 0, 0 );
+	}
+	buildMobileNav();
+	$( '#tabs' ).addEventListener( 'click', goTab );
+	$( '#bottomnav' ).addEventListener( 'click', function ( e ) {
+		if ( e.target.closest( '[data-more]' ) ) return setSheet( true );
+		goTab( e );
 	} );
+	$( '#sheet' ).addEventListener( 'click', function ( e ) {
+		if ( e.target.closest( '[data-sheet-close]' ) ) return setSheet( false );
+		goTab( e );
+	} );
+	document.addEventListener( 'keydown', function ( e ) { if ( e.key === 'Escape' ) setSheet( false ); } );
+	$( '#logout-m' ).addEventListener( 'click', function () { $( '#logout' ).click(); } );
+
+	/* PWA: service worker */
+	if ( 'serviceWorker' in navigator ) {
+		window.addEventListener( 'load', function () {
+			navigator.serviceWorker.register( '/admin-sw.js', { scope: '/admin' } ).catch( function () {} );
+		} );
+	}
 	window.addEventListener( 'beforeunload', function ( e ) {
 		if ( state.dirty ) { e.preventDefault(); e.returnValue = ''; }
 	} );

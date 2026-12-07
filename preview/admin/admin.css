@@ -150,3 +150,70 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var
 }
 
 .setup-missing { text-align: left; color: var(--danger); margin: 16px 0 0; padding-left: 20px; font-size: 14px; }
+
+/* ---------- Mobil / PWA ---------- */
+.bottomnav, .sheet { display: none; }
+body { overscroll-behavior-y: none; }
+.topbar { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+@media (max-width: 760px) {
+	body { -webkit-tap-highlight-color: transparent; }
+	.tabs { display: none; }
+	.topbar { padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
+	.topbar .btn.ghost { display: none; }
+	.topbar-actions { gap: 6px; }
+	.btn { min-height: 44px; }
+	.btn.small, .chip { min-height: 38px; }
+	.icon-btn { width: 44px; height: 44px; }
+	input, select, textarea { font-size: 16px; padding: 12px; } /* iOS yakınlaştırmasını önler */
+	.panel { padding: 18px 14px calc(96px + env(safe-area-inset-bottom)); }
+	.panel h2 { font-size: 30px; }
+	.card { padding: 16px; }
+	.list li { padding: 12px 2px; min-height: 60px; }
+	.gallery-admin { grid-template-columns: repeat(2, 1fr); }
+	.gallery-admin .tools button { width: 38px; height: 38px; }
+	.toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+	/* Alt sekme çubuğu */
+	.bottomnav {
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+		background: rgba(15, 13, 11, .96); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+		padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+	}
+	.bottomnav button {
+		display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; padding: 4px 2px;
+		border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 600 11px/1.1 var(--sans); cursor: pointer;
+	}
+	.bottomnav button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.bottomnav button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.bottomnav button.is-active { color: var(--accent); background: var(--ink-3); }
+
+	/* Tüm bölümler çekmecesi */
+	.sheet { position: fixed; inset: 0; z-index: 40; display: block; }
+	.sheet[hidden] { display: none !important; }
+	.sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); }
+	.sheet-card {
+		position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink-2); border-top: 1px solid var(--line-2);
+		border-radius: 20px 20px 0 0; padding: 10px 14px calc(16px + env(safe-area-inset-bottom)); max-height: 85vh; overflow-y: auto;
+		animation: sheet-up .22s ease-out;
+	}
+	.sheet-grip { width: 40px; height: 4px; border-radius: 4px; background: var(--line-2); margin: 0 auto 14px; }
+	.sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+	.sheet-grid button {
+		display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 84px; padding: 10px 4px;
+		border: 1px solid var(--line); border-radius: 14px; background: var(--ink-3); color: var(--bone); font: 600 12px/1.2 var(--sans); cursor: pointer; text-align: center;
+	}
+	.sheet-grid button svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.sheet-grid button.is-active { border-color: var(--accent); }
+	.sheet-foot { display: flex; gap: 8px; margin-top: 14px; }
+	.sheet-foot .btn { flex: 1; }
+
+	/* Pencereler alttan açılan tam genişlik sayfa gibi */
+	.modal { width: 100vw; max-width: 100vw; max-height: 100dvh; margin: auto 0 0; }
+	.modal-card { border-radius: 20px 20px 0 0; max-height: 94dvh; }
+	.modal-body { padding: 16px 14px; }
+	.modal-foot { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); flex-wrap: wrap; }
+	.modal-foot .btn { flex: 1 1 auto; }
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet-card { animation: none; } }
