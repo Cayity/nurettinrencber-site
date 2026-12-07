@@ -266,6 +266,10 @@ export function renderPage( site, videos = [], today = todayIstanbul() ) {
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<link rel="manifest" href="/site.webmanifest">
 	<meta name="theme-color" content="#0f0d0b">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Rençber">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<link rel="preconnect" href="https://www.youtube-nocookie.com">
 	<link rel="preconnect" href="https://www.google.com">
 	<link rel="preconnect" href="https://i.ytimg.com">
