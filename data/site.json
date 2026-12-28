@@ -132,7 +132,7 @@
    "price": "",
    "currency": "TRY",
    "status": "EventScheduled",
-   "soldout": false
+   "soldout": true
   },
   {
    "id": "emxeg4lgp3bf",
@@ -156,6 +156,48 @@
    "venue": "Kahramanmaraş Mehmet Akif Ersoy Kültür Merkezi",
    "address": "",
    "ticket_url": "https://www.bubilet.com.tr/kahramanmaras/etkinlik/nurettin-rencber-konseri/seans/306763",
+   "vendor": "",
+   "price": "",
+   "currency": "TRY",
+   "status": "EventScheduled",
+   "soldout": false
+  },
+  {
+   "id": "emy6z1k26j56",
+   "date": "2027-02-11",
+   "time": "20:30",
+   "city": "İstanbul/Bostancı",
+   "venue": "Caddebostan Kültür Merkezi Büyük Salon",
+   "address": "",
+   "ticket_url": "https://www.bubilet.com.tr/istanbul/etkinlik/nurettin-rencber-konseri/seans/328762",
+   "vendor": "",
+   "price": "",
+   "currency": "TRY",
+   "status": "EventScheduled",
+   "soldout": false
+  },
+  {
+   "id": "emy6z3jwl5j3",
+   "date": "2027-02-16",
+   "time": "20:30",
+   "city": "İstanbul/Tuzla",
+   "venue": "İdris Güllüce Kültür Merkezi",
+   "address": "",
+   "ticket_url": "https://www.bubilet.com.tr/istanbul/etkinlik/nurettin-rencber-konseri/seans/329166",
+   "vendor": "",
+   "price": "",
+   "currency": "TRY",
+   "status": "EventScheduled",
+   "soldout": false
+  },
+  {
+   "id": "emy6z5wnv0os",
+   "date": "2027-02-25",
+   "time": "20:30",
+   "city": "Muğla/Bodrum",
+   "venue": "Herodot Kültür Merkezi",
+   "address": "",
+   "ticket_url": "https://www.bubilet.com.tr/mugla/etkinlik/nurettin-rencber-konseri/seans/326189",
    "vendor": "",
    "price": "",
    "currency": "TRY",
